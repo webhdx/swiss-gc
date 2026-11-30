@@ -178,6 +178,20 @@ void drawCurrentDevice(uiDrawObj_t *containerPanel) {
 	DrawAddChild(containerPanel, devLocationLabel);
 	
 	device_info *info = devices[DEVICE_CUR]->info(devices[DEVICE_CUR]->initial);
+#ifdef PICOBOOT
+	if (devices[DEVICE_CUR] == &__device_picoboot) {
+		const char *pbLabel[3] = {"Firmware:", "SSID:", "IP:"};
+		const char *pbText[3];
+		deviceHandler_PicoBoot_infoText(&pbText[0], &pbText[1], &pbText[2]);
+		uiDrawObj_t *devInfoBox = DrawTransparentBox(30, 225, 135, 330);	// Firmware / network info box
+		DrawAddChild(containerPanel, devInfoBox);
+		for (int i = 0; i < 3; i++) {
+			DrawAddChild(containerPanel, DrawStyledLabel(83, 233 + i*35, pbLabel[i], 0.6f, ALIGN_CENTER, defaultColor));
+			float scale = GetTextScaleToFitInWidthWithMax(pbText[i], 95, 0.6f);
+			DrawAddChild(containerPanel, DrawStyledLabel(83, 248 + i*35, pbText[i], scale, ALIGN_CENTER, defaultColor));
+		}
+	} else
+#endif
 	if (info == NULL) {
 		uiDrawObj_t *devInfoBox = DrawTransparentBox(30, 225, 135, 260);	// Device size/extra info box
 		DrawAddChild(containerPanel, devInfoBox);
@@ -450,6 +464,13 @@ void drawCurrentDeviceCarousel(uiDrawObj_t *containerPanel) {
 	DrawAddChild(containerPanel, devNameLabel);
 	
 	device_info *info = devices[DEVICE_CUR]->info(devices[DEVICE_CUR]->initial);
+#ifdef PICOBOOT
+	if (devices[DEVICE_CUR] == &__device_picoboot) {
+		const char *fw, *ssid, *ip;
+		deviceHandler_PicoBoot_infoText(&fw, &ssid, &ip);
+		sprintf(txtbuffer, "Firmware: %s | SSID: %s | IP: %s", fw, ssid, ip);
+	} else
+#endif
 	if (info == NULL) {
 		char *textPtr = txtbuffer;
 		textPtr = stpcpy(textPtr, "Used: ");

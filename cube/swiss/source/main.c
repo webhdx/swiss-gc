@@ -229,6 +229,9 @@ int main(int argc, char *argv[])
 	allDevices[i++] = &__device_qoob;
 	allDevices[i++] = &__device_aram;
 	allDevices[i++] = &__device_sys;
+#ifdef PICOBOOT
+	allDevices[i++] = &__device_picoboot;
+#endif
 	allDevices[i++] = &__device_ata_a;
 	allDevices[i++] = &__device_ata_b;
 	allDevices[i++] = &__device_usbgecko;

@@ -183,7 +183,8 @@ typedef char* (* _fn_details)(file_handle*);
 #define DEVICE_ID_M			0x16
 #define DEVICE_ID_N			0x17
 #define DEVICE_ID_O			0x18
-#define DEVICE_ID_MAX		DEVICE_ID_O
+#define DEVICE_ID_P			0x19
+#define DEVICE_ID_MAX		DEVICE_ID_P
 #define DEVICE_ID_UNK		(DEVICE_ID_MAX + 1)
 
 struct DEVICEHANDLER_STRUCT {
@@ -251,6 +252,7 @@ enum DEV_ERRORS {
 #include "devices/aram/deviceHandler-ARAM.h"
 #include "devices/flippydrive/deviceHandler-flippydrive.h"
 #include "devices/kunaigc/deviceHandler-KunaiGC.h"
+#include "devices/picoboot/deviceHandler-PicoBoot.h"
 
 extern void deviceHandler_setStatEnabled(int enable);
 extern int deviceHandler_getStatEnabled();
@@ -258,7 +260,7 @@ extern bool deviceHandler_getDeviceAvailable(DEVICEHANDLER_INTERFACE *dev);
 extern void deviceHandler_setDeviceAvailable(DEVICEHANDLER_INTERFACE *dev, bool availability);
 extern void deviceHandler_setAllDevicesAvailable();
 
-#define MAX_DEVICES 26
+#define MAX_DEVICES 27
 
 extern DEVICEHANDLER_INTERFACE* allDevices[MAX_DEVICES];
 extern DEVICEHANDLER_INTERFACE* devices[MAX_DEVICE_SLOTS];

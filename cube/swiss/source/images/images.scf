@@ -23,6 +23,7 @@
 <filepath="ntscj.tif" id="ntscjimg" colfmt=5 />
 <filepath="ntscu.tif" id="ntscuimg" colfmt=5 />
 <filepath="pal.tif" id="palimg" colfmt=5 />
+<filepath="picoboot.png" id="picobootimg" colfmt=6 />
 <filepath="qoob.png" id="qoobimg" colfmt=9 palfmt=0 magfilt=0 />
 <filepath="qoob_ind.png" id="qoobimg_ind" colfmt=1 minfilt=0 magfilt=0 />
 <filepath="sdsmall.tif" id="sdsmall" colfmt=9 palfmt=0 />

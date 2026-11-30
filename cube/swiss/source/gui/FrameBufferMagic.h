@@ -76,7 +76,8 @@ enum TextureId
 	TEX_FLIPPY,
 	TEX_GCNET,
 	TEX_GCODE,
-	TEX_KUNAIGC
+	TEX_KUNAIGC,
+	TEX_PICOBOOT
 };
 
 extern GXTexObj ntscjTexObj;

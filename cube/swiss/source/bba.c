@@ -17,6 +17,9 @@ static s32 MX98730EC_GetExiSpeed(s32 chan, s32 dev);
 static s32 ENC28J60_GetExiSpeed(s32 chan, s32 dev);
 extern s32 W5500_GetExiSpeed(s32 chan, s32 dev);
 extern s32 W6X00_GetExiSpeed(s32 chan, s32 dev);
+#ifdef PICOBOOT
+#include <picoboot.h>
+#endif
 
 /* Network Globals */
 int net_initialized = 0;
@@ -35,6 +38,9 @@ static void *net_thread_func(void *arg)
 	bba_netmask.s_addr = ~(INADDR_BROADCAST >> swissSettings.bbaNetmask);
 	inet_aton(swissSettings.bbaGateway, &bba_gateway);
 
+#ifdef PICOBOOT
+	picoboot_net_register();	// PicoBoot WiFi, tried after the built-in adapters
+#endif
 	if (if_configex(&bba_localip, &bba_netmask, &bba_gateway, swissSettings.bbaUseDhcp) == -1) {
 		net_initialized = 0;
 		return NULL;
@@ -68,6 +74,7 @@ static void *net_thread_func(void *arg)
 			case 'e': bba_device_str = "Broadband Adapter";  break;
 			case 'E': bba_device_str = "ENC28J60";           break;
 			case 'W': bba_device_str = "WIZnet W5500";       break;
+			case 'P': bba_device_str = "PicoBoot WiFi";      break;
 			case 'w': bba_device_str = "WIZnet W6X00";
 				u32 id;
 				if (getExiIdByLocation(bba_location, &id)) {
@@ -175,6 +182,13 @@ u32 bba_exists(u32 location)
 bool bba_requires_init(void)
 {
 	u32 location = bba_exists(LOC_ANY), id;
+
+#ifdef PICOBOOT
+	picoboot_info pbInfo;
+	if (location == LOC_UNK && picoboot_get_info(&pbInfo) && (pbInfo.devices & PICOBOOT_INFO_DEV_WIFI) &&
+		pbInfo.wifi_ver == PICOBOOT_WIFI_VERSION)
+		return true;
+#endif
 
 	if (location == LOC_SERIAL_PORT_1 && EXI_GetID(EXI_CHANNEL_0, EXI_DEVICE_2, &id))
 		return id != EXI_MX98730EC_ID;

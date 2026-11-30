@@ -299,6 +299,11 @@ bool deviceHandler_FSP_test() {
 	if (strcmp(bba_device_str, "Broadband Adapter")) {
 		__device_fsp.features = FEAT_READ | FEAT_WRITE | FEAT_THREAD_SAFE;
 		__device_fsp.emulable = EMU_NONE;
+#ifdef PICOBOOT
+		// PicoBoot WiFi: disc images can be opened (e.g. verified); no in-game driver yet
+		if (!strcmp(bba_device_str, "PicoBoot WiFi"))
+			__device_fsp.features |= FEAT_BOOT_GCM;
+#endif
 	}
 	switch (bba_exists(LOC_ANY)) {
 		case LOC_MEMCARD_SLOT_A:

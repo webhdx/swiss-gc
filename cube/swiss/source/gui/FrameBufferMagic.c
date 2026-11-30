@@ -88,6 +88,7 @@ GXTexObj eth2gcTexObj;
 GXTexObj flippyTexObj;
 GXTexObj gcnetTexObj;
 GXTexObj kunaigcTexObj;
+GXTexObj picobootTexObj;
 
 static char fbTextBuffer[256];
 
@@ -389,6 +390,7 @@ static void init_textures()
 	TPL_GetTexture(&imagesTPL, flippyimg, &flippyTexObj);
 	TPL_GetTexture(&imagesTPL, gcnetimg, &gcnetTexObj);
 	TPL_GetTexture(&imagesTPL, kunaigcimg, &kunaigcTexObj);
+	TPL_GetTexture(&imagesTPL, picobootimg, &picobootTexObj);
 }
 
 static void drawInit()
@@ -616,6 +618,9 @@ static void _DrawImageNow(int textureId, int x, int y, int width, int height, in
 			break;
 		case TEX_KUNAIGC:
 			texObj = &kunaigcTexObj; color = (GXColor) {216,216,216,255};
+			break;
+		case TEX_PICOBOOT:
+			texObj = &picobootTexObj;
 			break;
 	}
 	

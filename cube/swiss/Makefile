@@ -31,6 +31,7 @@ SOURCES		:=  source \
 			  source/devices/ftp \
 			  source/devices/gcloader \
               source/devices/kunaigc \
+              source/devices/picoboot \
               source/devices/memcard \
               source/devices/qoob \
 			  source/devices/smb \
@@ -57,7 +58,7 @@ INCLUDES	:=	include $(SOURCES) ..
 # options for code generation
 #---------------------------------------------------------------------------------
 
-CFLAGS		= -g -O2 -Wall -Wno-format-truncation -Wno-scalar-storage-order -Wno-deprecated-declarations -fno-strict-aliasing -D_GNU_SOURCE $(MACHDEP) $(INCLUDE) $(shell $(PREFIX)pkg-config --cflags libdeflate iconv mad libsmb2 uchardet libxxhash zlib) -DLFS_MULTIVERSION -include defines.h
+CFLAGS		= -g -O2 -Wall -Wno-format-truncation -Wno-scalar-storage-order -Wno-deprecated-declarations -fno-strict-aliasing -D_GNU_SOURCE $(MACHDEP) $(INCLUDE) $(shell $(PREFIX)pkg-config --cflags libdeflate iconv mad libsmb2 uchardet libxxhash zlib) -DLFS_MULTIVERSION -include defines.h $(if $(PICOBOOT),-DPICOBOOT)
 CXXFLAGS	= $(CFLAGS) -fno-exceptions -fno-rtti
 
 ASFLAGS		= $(MACHDEP) -mregnames -D_LANGUAGE_ASSEMBLY $(INCLUDE)
@@ -66,7 +67,10 @@ LDFLAGS		= $(CFLAGS) -Wl,-Map,$(notdir $@).map -T ../../linker-script/ogc.ld -T 
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS	:=	-ldvm -lbba -laesnd -ldb -logc -lm -lpsoarchive $(shell $(PREFIX)pkg-config --libs libdeflate iconv mad libsmb2 uchardet libxxhash zlib)
+# PicoBoot (make PICOBOOT=1): libpicoboot, for the PicoBoot device and the PicoBoot WiFi network
+# interface. Needs a libogc2 with net_register_netif().
+PICOBOOT ?=
+LIBS	:=	-ldvm $(if $(PICOBOOT),-lpicoboot) -lbba -laesnd -ldb -logc -lm -lpsoarchive $(shell $(PREFIX)pkg-config --libs libdeflate iconv mad libsmb2 uchardet libxxhash zlib)
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
